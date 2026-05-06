@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="verification_page" name="E-posta Doğrulama Sayfası">
+        <t t-call="website.layout">
+            <t t-set="title">E-posta Doğrulama</t>
+            <div class="container mt-5 mb-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-5">
+                        <div class="card shadow-sm">
+                            <div class="card-header text-center"
+                                 style="background-color: #875A7B;">
+                                <h4 class="mb-0 text-white">
+                                    <i class="fa fa-envelope-o me-2"/>
+                                    E-posta Doğrulama
+                                </h4>
+                            </div>
+                            <div class="card-body p-4">
+
+                                <!-- Hata mesajı -->
+                                <t t-if="error">
+                                    <div class="alert alert-danger alert-dismissible fade show"
+                                         role="alert">
+                                        <i class="fa fa-exclamation-triangle me-2"/>
+                                        <t t-esc="error"/>
+                                        <button type="button" class="btn-close"
+                                                data-bs-dismiss="alert"/>
+                                    </div>
+                                </t>
+
+                                <!-- Başarı mesajı -->
+                                <t t-if="success">
+                                    <div class="alert alert-success alert-dismissible fade show"
+                                         role="alert">
+                                        <i class="fa fa-check-circle me-2"/>
+                                        <t t-esc="success"/>
+                                        <button type="button" class="btn-close"
+                                                data-bs-dismiss="alert"/>
+                                    </div>
+                                </t>
+
+                                <p class="text-muted text-center mb-4">
+                                    E-posta adresinize 6 haneli bir doğrulama kodu gönderdik.
+                                    Lütfen kodu aşağıya girin.
+                                </p>
+
+                                <!-- Doğrulama formu -->
+                                <form action="/verify-email/submit" method="post">
+                                    <input type="hidden" name="csrf_token"
+                                           t-att-value="request.csrf_token()"/>
+                                    <div class="mb-4">
+                                        <label for="token_code" class="form-label fw-bold">
+                                            Doğrulama Kodu
+                                        </label>
+                                        <input
+                                            type="text"
+                                            class="form-control form-control-lg text-center"
+                                            id="token_code"
+                                            name="token_code"
+                                            maxlength="6"
+                                            minlength="6"
+                                            pattern="[0-9]{6}"
+                                            placeholder="· · · · · ·"
+                                            autocomplete="one-time-code"
+                                            inputmode="numeric"
+                                            autofocus="autofocus"
+                                            required="required"
+                                            style="letter-spacing: 8px; font-size: 28px;
+                                                   font-weight: bold;"
+                                        />
+                                        <div class="form-text text-center">
+                                            <i class="fa fa-clock-o me-1"/>
+                                            Kodun geçerlilik süresi: <strong>15 dakika</strong>
+                                        </div>
+                                    </div>
+                                    <div class="d-grid">
+                                        <button type="submit" class="btn btn-primary btn-lg"
+                                                style="background-color: #875A7B;
+                                                       border-color: #875A7B;">
+                                            <i class="fa fa-check me-2"/>
+                                            Doğrula
+                                        </button>
+                                    </div>
+                                </form>
+
+                                <hr class="my-4"/>
+
+                                <!-- Yeniden gönder -->
+                                <div class="text-center">
+                                    <p class="text-muted mb-2">Kod gelmedi mi?</p>
+                                    <form action="/verify-email/resend" method="post"
+                                          class="d-inline">
+                                        <input type="hidden" name="csrf_token"
+                                               t-att-value="request.csrf_token()"/>
+                                        <button type="submit"
+                                                class="btn btn-outline-secondary btn-sm">
+                                            <i class="fa fa-refresh me-1"/>
+                                            Yeni Kod Gönder
+                                        </button>
+                                    </form>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

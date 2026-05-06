@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_email_verification_token_public,email.verification.token public,model_email_verification_token,,1,0,0,0
+access_email_verification_token_user,email.verification.token user,model_email_verification_token,base.group_user,1,1,1,1
+access_email_verification_token_system,email.verification.token system,model_email_verification_token,base.group_system,1,1,1,1
